@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the named author, the version and the associated research note. See the README for the contribution of OpenAI Codex."
+title: "Explicit height and exponent bounds for the Fermat-Catalan equation"
+type: software
+authors:
+  - family-names: "Andrei"
+    given-names: "Iulian Robert"
+    affiliation: "Independent researcher, Bucharest, Romania"
+    website: "https://github.com/IulianRobert94"
+repository-code: "https://github.com/IulianRobert94/campana-three-three-four"
+version: "1.0.0"
+date-released: "2026-12-28"
+abstract: "Lean proofs of an explicit height bound and an exponent bound of 144 for nonunit bases in the primitive Fermat–Catalan equation."
+keywords:
+  - "Fermat–Catalan equation"
+  - "explicit bounds"
+  - "Diophantine equations"
+  - "Lean 4"
+doi: "10.5281/zenodo.25712146"

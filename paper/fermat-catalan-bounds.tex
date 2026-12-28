@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143749}
+\definecolor{sea}{HTML}{08675F}
+\definecolor{slate}{HTML}{4B6574}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Explicit height and exponent bounds for the Fermat-Catalan equation},pdfauthor={Iulian Robert Andrei},pdfsubject={Research note, version 1.0.0}}
+\pdfstringdefDisableCommands{\def\color#1{}}
+\newcommand{\smallcap}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\newcommand{\point}[1]{\par\medskip\noindent{\color{sea}\sffamily\bfseries #1}\enspace}
+\newcommand{\nam}[1]{\texttt{#1}}
+\newcommand{\mylink}[2]{\href{https://github.com/IulianRobert94/campana-three-three-four/blob/main/#1}{#2}}
+\newcommand{\repo}{\href{https://github.com/IulianRobert94/campana-three-three-four}{Sources and verification instructions}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}\sffamily Bounds for the Fermat--Catalan equation}
+\fancyhead[R]{\small\color{slate}Iulian Robert Andrei}
+\fancyfoot[L]{\small\color{slate}\sffamily 28 December 2026 \quad / \quad Research note 1.0.0}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\linespread{1.045}
+\setlength{\emergencystretch}{1.1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+\thispagestyle{first}
+\noindent\smallcap{DIOPHANTINE EQUATIONS}\hfill\smallcap{RESEARCH NOTE \enspace 1.0.0}
+\par\vspace{4mm}
+\noindent{\fontsize{22}{26}\selectfont\bfseries\color{ink}Explicit height and exponent bounds\\[1mm]for the Fermat--Catalan equation\par}
+\vspace{3mm}
+\noindent Iulian Robert Andrei\hfill Independent researcher, Bucharest
+\par\vspace{2.3mm}
+\noindent{\color{sea}\rule{\linewidth}{0.85pt}}
+\par\vspace{1.5mm}
+\noindent\textbf{Abstract.}
+For a primitive positive solution of the Fermat--Catalan equation $x^a+y^b=z^c$ with $1/a+1/b+1/c<1$, we prove $z^c<2^{29221}$. Every exponent attached to a base greater than one is at most 144. The height bound follows from estimates for three minimal multiplicity patterns. The exponent bound comes from a second argument about sums and differences of perfect powers. The accompanying Lean development proves both estimates and the finiteness of the set of powered triples.
+
+\sect{1\quad Two bounds with different roles}
+\begin{theorem}\label{fc}
+Let $x,y,z,a,b,c$ be positive integers satisfying
+\[
+  x^a+y^b=z^c,\qquad \gcd(x,y)=1,\qquad
+  \frac1a+\frac1b+\frac1c<1.
+\]
+Then
+\[
+ \boxed{\quad z^c<2^{29221}, \qquad
+      x>1\Rightarrow a\le144,\qquad
+      y>1\Rightarrow b\le144,\qquad c\le144.\quad}
+\]
+\end{theorem}
+
+A base equal to one is a real exception. The identity $1^a+2^3=3^2$ satisfies the reciprocal condition for every $a\ge7$. The third base is always greater than one because the sum has two positive terms.
+
+\begin{corollary}
+Only finitely many triples $(x^a,y^b,z^c)$ satisfy the hypotheses of Theorem~\ref{fc}.
+\end{corollary}
+\begin{proof}
+Every coordinate belongs to the integer interval $[1,2^{29221}-1]$.
+\end{proof}
+This conclusion is the finiteness statement used in the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean}{Formal Conjectures entry}. It concerns powered values. It gives no list of all solutions. The exponent bound alone would not give the displayed height bound.
+
+\point{Scope.}
+Prior Lean proofs of finiteness are discussed on page~\pageref{refpage}. The aim here is to give explicit numbers. This note explains the deductions and identifies the formal proofs of their inputs. The complete proof is in the accompanying Lean files.
+
+\newpage
+\sect{2\quad Three estimates control all heights}
+Say that $n>0$ is $k$-full outside $U$ if $p^k\mid n$ whenever $p\mid n$ is prime and $p\nmid U$. Suppose that $X+Y=Z$ with nonzero integers, $\gcd(|X|,|Y|)=1$ and $U\ge1$. Write
+\[
+ H=\max\{|X|,|Y|,|Z|\}.
+\]
+The following estimates are proved by the indicated Lean declarations. The orders in the first column are listed up to permutation.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Orders outside $U$ & Bound & Declaration\\
+\midrule
+$(3,3,4)$ & $H<2^{2210}U^{150}$ & \nam{Campana.away}\\
+$(2,4,5)$ & $H<2^{8594}U^{131}$ & \nam{Atlas.away245}\\
+$(2,3,7)$ & $H<2^{29221}U^{360}$ & \nam{Atlas.away237}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here the first row uses the orders of $|X|,|Y|,|Z|$ as written. The other two declarations put the entry of order two in the middle. Rewriting $X+Y-Z=0$ permits any permutation with appropriate signs, without changing magnitudes. Coprimality passes to each pair.
+
+\begin{lemma}
+For $2\le a\le b\le c$ with reciprocal sum below one, the vector $(a,b,c)$ dominates at least one row of the table coordinatewise.
+\end{lemma}
+\begin{proof}
+If $a\ge3$, then $c\ge4$ since $(3,3,3)$ has reciprocal sum one. If $a=2$, then $b\ge3$. When $b=3$ we need $c>6$. When $b=4$ we need $c>4$, and when $b\ge5$ the second row applies directly.
+\end{proof}
+
+All three bounds are at most $2^{29221}U^{360}$. Consequently $H$ is strictly less than that number for every hyperbolic multiplicity pattern. This is \mylink{Campana/Atlas/Family.lean}{\nam{Atlas.outside}}. Taking $U=1$ gives \nam{Atlas.hyperbolic}. A nonzero $k$th power is $k$-full in absolute value, including when its magnitude is one. Applying the estimate to $x^a,y^b,z^c$ proves the height assertion of Theorem~\ref{fc}.
+
+\point{Where to check the estimates.}
+The first case uses the local estimates and the bounds assembled in the \nam{Harmonic} modules. The last two use two choices of orientation for each pair of distinguished terms. The final combinations are in \mylink{Campana/Atlas/Cases.lean}{\nam{Atlas/Cases.lean}}. The proof of the lemma and the permutations are in \mylink{Campana/Atlas/Family.lean}{\nam{Atlas/Family.lean}}.
+
+\newpage
+\sect{3\quad A separate obstruction to large exponents}
+\begin{proposition}\label{gap}
+Let $X+Y=Z$ be a primitive signed relation as above. Write $|X|=s^a$ and $|Y|=t^b$ with $a,b\ge2$ and $\max(a,b)\ge3$. If $|Z|>1$, some prime dividing $|Z|$ occurs with multiplicity at most $144$.
+\end{proposition}
+The result is \mylink{Campana/Powers.lean}{\nam{Campana.power\_gap}}. The following is the division into cases in its proof. Suppose $|Z|$ is $145$-full. By symmetry take $a\ge3$.
+
+\point{Both exponents at least three.}
+The two input magnitudes are cube-full. The formal theorem \mylink{OrderBound.lean}{\nam{OrderBound.signed}} excludes the relation. Its proof reduces a comparison on four algebraic roots to an integer congruence with 993 coefficient pairs.
+
+\point{The second exponent is two.}
+The first magnitude is at least $3$-full and the second at least $2$-full. Under these assumptions \mylink{Campana/Sparse.lean}{\nam{Limits.alternatives}} restricts $|Z|$ to the following prime powers.
+\[
+\begin{array}{c|cccc}
+|Z|&2^k&3^k&5^k&7^k\\ \hline
+ k&145\le k<390&145\le k<300&145\le k<205&145\le k<170
+\end{array}
+\]
+
+If $a\ge4$, the estimate \mylink{Campana/Quarter/Height.lean}{\nam{Quarter.obstruction}} forces $|Z|$ to be even and $|X|$ to fail $5$-fullness. This eliminates $a\ge5$ immediately. For $a=4$ only the power of two survives the preceding test. The signed fourth-power and square argument in \nam{Powers.lean} excludes that case as well.
+
+For $a=3$, absorb a sign into the cube and if necessary reverse the entire relation. It becomes $x_0^2-y_0^3=Z_0$ with $|Z_0|=|Z|$. The proof of \mylink{Campana/Mordell/Power.lean}{\nam{Mordell.no\_square\_cube}} uses the restrictions above, a separation estimate, and descent. The auxiliary integer calculations are in the \nam{Mordell} directory. This is where the proof uses the actual power representations, beyond the multiplicity constraints.
+
+Those cases exhaust the proposition. The distinction between powers and full integers is important. For example $2^3 3^4$ is cube-full and is not a cube.
+
+\newpage
+\sect{4\quad Recovering each exponent}\label{refpage}
+The reciprocal condition forces all exponents to be at least two and prevents two of them from being two. Each pair therefore meets the exponent hypotheses of Proposition~\ref{gap}. The primitive equation gives the signed relations
+\[
+  x^a+y^b=z^c,\qquad z^c-y^b=x^a,\qquad z^c-x^a=y^b .
+\]
+They are pairwise coprime at the level of the three powered values. If a distinguished term has base $w>1$ and exponent $e$, then every prime divisor has order at least $e$. Proposition~\ref{gap} gives a divisor of order at most $144$, forcing $e\le144$. This completes the proof of Theorem~\ref{fc} given the formal estimates in Sections 2 and 3.
+
+\point{Checking the exact statement.}
+The file \mylink{Campana/Fermat.lean}{\nam{Campana/Fermat.lean}} contains the declaration
+\begin{center}\nam{Campana.fermat\_catalan\_box}.\end{center}
+The formal statement retains the implication $z>1\Rightarrow c<145$, whose antecedent follows from positivity. The same file defines the set of powered triples using the three definitions of Formal Conjectures. The declaration
+\begin{center}\nam{FermatCatalanConjecture.fermat\_catalan}\end{center}
+proves finiteness by bounding this set by a finite box. The Lean project is pinned to version 4.34.1.
+
+\point{Earlier work and dependencies.}
+Lean proofs of finiteness include those of \href{https://doi.org/10.5281/zenodo.25134529}{M. V. Prizmic}, \href{https://doi.org/10.5281/zenodo.25149215}{F. Chiba} and \href{https://data.palomar-registry.org/entries/PALOMAR-2026-12-19-000149-v1.json}{S. H{\o}ystad}. \href{https://hexagonmath.org/pdf/2612.01748v1\#page=5}{Y. Yao, Corollary 2.4}, bounds the largest term by a tower of twos. \href{https://hexagonmath.org/pdf/2612.02415v1\#page=2}{K. Zen-U Hotta, Theorem 1.4}, reports the stronger classification into ten triples up to exchange of the summands. We do not use that classification. For weak Campana sums see S. Pineda Montoya, \href{https://doi.org/10.5281/zenodo.25349136}{\emph{Witt ABC Lean}} and \href{https://hexagonmath.org/2612.06748v1}{\emph{Spectral gaps and powerful neighbours}}, Section 10.
+
+The proof here builds on I. R. Andrei's
+\href{https://github.com/IulianRobert94/effective-powerful-neighbours/tree/868133edeba0678e58db10ea7e60868099f1eefc}{formal results on powerful neighbours}, \href{https://github.com/JonahGao786/consecutive-higher-powerful-integers/tree/4043c44cd9357a55945f36d2ea1b0632eda022e5}{J. Gao's development} and the cyclic estimates from
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}{OpenAI's work on Beal's conjecture}. The \nam{OrderBound} modules are included verbatim so this project can be checked on its own with the pinned dependencies.
+\point{Authorship and status.}
+OpenAI Codex contributed substantially to the mathematical development, formalization, verification and writing. This preprint has not been peer reviewed. No priority claim is made.
+\par\medskip\noindent\small\repo\hfill\textcopyright\ 2026 Iulian Robert Andrei
+\end{document}

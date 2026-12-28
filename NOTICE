@@ -1,0 +1,20 @@
+Explicit height and exponent bounds for the Fermat-Catalan equation
+Copyright 2026 Iulian Robert Andrei
+
+OpenAI Codex contributed substantially to the mathematical development, proof checking, formalization and writing. This is a preprint. The accompanying checks do not constitute independent peer review. No claim of historical priority is made.
+
+Campana/Fermat.lean includes three definitions from Formal Conjectures.
+Copyright 2025 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean
+
+The definitions of FermatCatalanSet', FermatCatalanSet and
+fermatCatalanConjecture follow that source. Their surrounding proofs
+and the explicit box theorem are supplied in this release.
+
+The OrderBound modules and witnesses.py are shared between the
+cube-full order bound and the Fermat-Catalan release by the same author.
+For the imported dependencies see PRIORITY.md and lake-manifest.json.
+
+All third-party software and citations retain their original attribution
+and terms. No rights in external works are granted by this notice.

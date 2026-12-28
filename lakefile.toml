@@ -1,0 +1,15 @@
+name = "Campana"
+version = "1.0.0"
+defaultTargets = ["Campana"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "EffectiveNeighbours"
+git = "https://github.com/IulianRobert94/effective-powerful-neighbours.git"
+rev = "868133edeba0678e58db10ea7e60868099f1eefc"
+
+[[lean_lib]]
+name = "Campana"
+roots = ["Campana", "OrderBound"]

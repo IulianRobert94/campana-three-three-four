@@ -1,0 +1,12 @@
+.DS_Store
+.lake/
+.check/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.log
+*.aux
+*.out
+*.synctex.gz
+__pycache__/

@@ -1,0 +1,163 @@
+LocalJet.relative {p : Nat.Primes} {K : Type} [Field K] [NumberField K] {σ : K →+* PadicAlgCl ↑p} {x : K} {m : ℝ}
+  (v : OAI.NumberTheory.Beal.VExact (↑p) (σ x) m) : OAI.NumberTheory.Beal.JExact (σ x) m (m - LocalJet.loss σ)
+'LocalJet.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJet.Mode.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Campana.away {X Y Z : ℤ} {U : ℕ} (hu : 1 ≤ U) (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (sum : X + Y = Z)
+  (cop : X.natAbs.Coprime Y.natAbs) (fx : Campana.FullAway U 3 X.natAbs) (fy : Campana.FullAway U 3 Y.natAbs)
+  (fz : Campana.FullAway U 4 Z.natAbs) : max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 2210 * U ^ 150
+'Campana.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+Campana.signed {X Y Z : ℤ} (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (sum : X + Y = Z) (cop : X.natAbs.Coprime Y.natAbs)
+  (fx : IsKFull 3 X.natAbs) (fy : IsKFull 3 Y.natAbs) (fz : IsKFull 4 Z.natAbs) :
+  max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 2210
+Campana.small_order {X Y Z : ℤ} (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (sum : X + Y = Z)
+  (cop : X.natAbs.Coprime Y.natAbs) (fx : IsKFull 3 X.natAbs) (fy : IsKFull 3 Y.natAbs)
+  (h : 2 ^ 2210 ≤ max X.natAbs (max Y.natAbs Z.natAbs)) : ∃ p, Nat.Prime p ∧ p ∣ Z.natAbs ∧ ¬p ^ 4 ∣ Z.natAbs
+'Harmonic.balance' depends on axioms: [propext, Quot.sound]
+'Harmonic.wrA' depends on axioms: [propext, Quot.sound]
+'Harmonic.wrB' depends on axioms: [propext, Quot.sound]
+'Harmonic.bezout' depends on axioms: [propext, Quot.sound]
+'Harmonic.Clean.implicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.Clean.alternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.arch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Harmonic.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campana.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campana.small_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.case245 {X Y Z : ℤ} (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (eq : X + Y = Z) (cop : X.natAbs.Coprime Z.natAbs)
+  (fx : IsKFull 4 X.natAbs) (fy : IsKFull 2 Y.natAbs) (fz : IsKFull 5 Z.natAbs) :
+  max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 8594
+Atlas.case237 {X Y Z : ℤ} (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (eq : X + Y = Z) (cop : X.natAbs.Coprime Z.natAbs)
+  (fx : IsKFull 3 X.natAbs) (fy : IsKFull 2 Y.natAbs) (fz : IsKFull 7 Z.natAbs) :
+  max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 29221
+Atlas.away245 {X Y Z : ℤ} {U : ℕ} (hu : 1 ≤ U) (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (eq : X + Y = Z)
+  (cop : X.natAbs.Coprime Z.natAbs) (fx : Campana.FullAway U 4 X.natAbs) (fy : Campana.FullAway U 2 Y.natAbs)
+  (fz : Campana.FullAway U 5 Z.natAbs) : max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 8594 * U ^ 131
+Atlas.away237 {X Y Z : ℤ} {U : ℕ} (hu : 1 ≤ U) (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (eq : X + Y = Z)
+  (cop : X.natAbs.Coprime Z.natAbs) (fx : Campana.FullAway U 3 X.natAbs) (fy : Campana.FullAway U 2 Y.natAbs)
+  (fz : Campana.FullAway U 7 Z.natAbs) : max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 29221 * U ^ 360
+Atlas.outside {U a b c : ℕ} {X Y Z : ℤ} (hu : 1 ≤ U) (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
+  (hyp : 1 / ↑a + 1 / ↑b + 1 / ↑c < 1) (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (sum : X + Y = Z)
+  (cop : X.natAbs.Coprime Y.natAbs) (fx : Campana.FullAway U a X.natAbs) (fy : Campana.FullAway U b Y.natAbs)
+  (fz : Campana.FullAway U c Z.natAbs) : max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 29221 * U ^ 360
+Atlas.hyperbolic {a b c : ℕ} {X Y Z : ℤ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c) (hyp : 1 / ↑a + 1 / ↑b + 1 / ↑c < 1)
+  (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (sum : X + Y = Z) (cop : X.natAbs.Coprime Y.natAbs) (fx : IsKFull a X.natAbs)
+  (fy : IsKFull b Y.natAbs) (fz : IsKFull c Z.natAbs) : max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 29221
+'Atlas.away245' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.away237' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.map45_good' depends on axioms: [propext]
+'Atlas.map54_good' depends on axioms: [propext]
+'Atlas.map37_good' depends on axioms: [propext]
+'Atlas.map73_good' depends on axioms: [propext]
+'Atlas.Site.implicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Site.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.Fibre.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.compare_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.arch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.case245' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.case237' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Campana.normalized {a b c U : ℕ} {X Y Z : ℤ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c) (hyp : 1 / ↑a + 1 / ↑b + 1 / ↑c < 1)
+  (u : 0 < U) (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (sum : X + Y = Z) (hd : X.natAbs.gcd Y.natAbs ∣ U)
+  (fx : Campana.FullAway U a X.natAbs) (fy : Campana.FullAway U b Y.natAbs) (fz : Campana.FullAway U c Z.natAbs) :
+  max X.natAbs (max Y.natAbs Z.natAbs) < X.natAbs.gcd Y.natAbs * (2 ^ 29221 * Campana.supportProduct U ^ 360)
+'Campana.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Campana.twisted {x y z A B C : ℤ} {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
+  (hyp : 1 / ↑a + 1 / ↑b + 1 / ↑c < 1) (hx : A * x ^ a ≠ 0) (hy : B * y ^ b ≠ 0) (hz : C * z ^ c ≠ 0)
+  (eq : A * x ^ a + B * y ^ b = C * z ^ c) (primitive : (x.natAbs.gcd y.natAbs).Coprime z.natAbs) :
+  max (A * x ^ a).natAbs (max (B * y ^ b).natAbs (C * z ^ c).natAbs) <
+    Campana.modulus A B C * (2 ^ 29221 * Campana.supportProduct (Campana.modulus A B C) ^ 360)
+'Campana.twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limits.upper {X Y Z : ℤ} (s : FixedGap.Data X Y Z) (o : Limits.Deep X Y Z) : Z.natAbs < 2 ^ 475
+'Limits.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limits.even_upper {X Y Z : ℤ} (s : FixedGap.Data X Y Z) (o : Limits.Deep X Y Z) (d : 2 ∣ Z.natAbs) : Z.natAbs < 2 ^ 390
+'Limits.even_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limits.alternatives {X Y Z : ℤ} (s : FixedGap.Data X Y Z) (fx : IsKFull 3 X.natAbs) (fy : IsKFull 2 Y.natAbs)
+  (fz : IsKFull 145 Z.natAbs) (big : 1 < Z.natAbs) : Limits.Candidates Z.natAbs
+'Limits.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limits.not_high {X Y Z : ℤ} (s : FixedGap.Data X Y Z) (fx : IsKFull 3 X.natAbs) (fy : IsKFull 2 Y.natAbs)
+  (big : 1 < Z.natAbs) : ¬IsKFull 390 Z.natAbs
+'Limits.not_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limits.moderate {X Y Z : ℤ} (s : FixedGap.Data X Y Z) (fx : IsKFull 3 X.natAbs) (fy : IsKFull 2 Y.natAbs)
+  (big : 1 < Z.natAbs) : ∃ p, Nat.Prime p ∧ p ∣ Z.natAbs ∧ ¬p ^ 390 ∣ Z.natAbs
+'Limits.moderate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quarter.obstruction {X Y Z : ℤ} (s : FixedGap.Data X Y Z) (fx : IsKFull 4 X.natAbs) (fy : IsKFull 2 Y.natAbs)
+  (fz : IsKFull 145 Z.natAbs) (big : 1 < Z.natAbs) : 2 ∣ Z.natAbs ∧ ¬IsKFull 5 X.natAbs
+'Quarter.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quarter.no_fourth {X Y Z : ℤ} (s : FixedGap.Data X Y Z) (fx : IsKFull 4 X.natAbs) (fy : IsKFull 2 Y.natAbs)
+  (fz : IsKFull 199 Z.natAbs) (big : 1 < Z.natAbs) : False
+'Quarter.no_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Campana.order_bound {X Y Z : ℤ} {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (h : 3 ≤ a ∨ 3 ≤ b) (hx : X ≠ 0) (hy : Y ≠ 0)
+  (hz : Z ≠ 0) (sum : X + Y = Z) (cop : X.natAbs.Coprime Y.natAbs) (fx : IsKFull a X.natAbs) (fy : IsKFull b Y.natAbs)
+  (fz : IsKFull c Z.natAbs) (large : 1 < Z.natAbs) : c < 390
+'Campana.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Campana.effective {X Y Z : ℤ} {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c) (hyp : 1 / ↑a + 1 / ↑b + 1 / ↑c < 1)
+  (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (sum : X + Y = Z) (cop : X.natAbs.Coprime Y.natAbs) (fx : IsKFull a X.natAbs)
+  (fy : IsKFull b Y.natAbs) (fz : IsKFull c Z.natAbs) :
+  max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 29221 ∧
+    (1 < X.natAbs → a < 390) ∧ (1 < Y.natAbs → b < 390) ∧ (1 < Z.natAbs → c < 390)
+'Campana.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mordell.small_cubes {x y : ℤ} {i j : ℕ} (c : IsCoprime x y) (supp : (x ^ 3 + y ^ 3).natAbs ∣ 2 ^ i * 3 ^ j) :
+  (x ^ 3 + y ^ 3).natAbs ≤ 16
+'Mordell.small_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mordell.descend {x y T D : ℤ} (big : 1 < y) (ct : IsCoprime y T) (cx : IsCoprime y x)
+  (dis : D < 0 ∨ D = 2 ∨ D = 3 ∨ D = 5 ∨ D = 7) (eq : x ^ 2 - D * T ^ 2 = y ^ 3) :
+  ∃ u v a b c, Mordell.Descent D x y T u v a b c
+'Mordell.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mordell.Trapped.eliminate {u v : ℤ} {k : ℕ} (t : Mordell.Trapped k u v) (lo : 72 ≤ k) (hi : k ≤ 194) : False
+'Mordell.Trapped.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderBound.witness {A B C : ℤ} (sum : A = B + C) (big : 1 < A.natAbs) (hb : B ≠ 0) (hc : C ≠ 0)
+  (hp : B.natAbs.Coprime C.natAbs) (fb : IsKFull 3 B.natAbs) (fc : IsKFull 3 C.natAbs) :
+  ∃ p, Nat.Prime p ∧ p ∣ A.natAbs ∧ ¬p ^ 145 ∣ A.natAbs
+'OrderBound.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordell.Cut.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordell.p5_sum2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordell.p5_d5_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mordell.p7_sum1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campana.dyadic_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mordell.no_square_cube {x y Z : ℤ} (s : FixedGap.Data (-y ^ 3) (x ^ 2) Z) (cop : IsCoprime (-y ^ 3) (x ^ 2))
+  (fz : IsKFull 145 Z.natAbs) (nz : 1 < Z.natAbs) : False
+'Mordell.no_square_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Campana.power_gap {X Y Z : ℤ} {x y a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hi : 3 ≤ a ∨ 3 ≤ b) (hx : X ≠ 0) (hy : Y ≠ 0)
+  (hz : Z ≠ 0) (sum : X + Y = Z) (cop : X.natAbs.Coprime Y.natAbs) (cx : X.natAbs = x ^ a) (cy : Y.natAbs = y ^ b)
+  (large : 1 < Z.natAbs) : ¬IsKFull 145 Z.natAbs
+'Campana.power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Campana.perfect_box {x y z a b c : ℕ} {X Y Z : ℤ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
+  (hyp : 1 / ↑a + 1 / ↑b + 1 / ↑c < 1) (hx : X ≠ 0) (hy : Y ≠ 0) (hz : Z ≠ 0) (sum : X + Y = Z)
+  (cop : X.natAbs.Coprime Y.natAbs) (cx : X.natAbs = x ^ a) (cy : Y.natAbs = y ^ b) (cz : Z.natAbs = z ^ c) :
+  max X.natAbs (max Y.natAbs Z.natAbs) < 2 ^ 29221 ∧
+    (1 < X.natAbs → a < 145) ∧ (1 < Y.natAbs → b < 145) ∧ (1 < Z.natAbs → c < 145)
+'Campana.perfect_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Campana.fermat_catalan_box {x y z a b c : ℕ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (pa : 0 < a) (pb : 0 < b)
+  (pc : 0 < c) (hyp : 1 / ↑a + 1 / ↑b + 1 / ↑c < 1) (sum : x ^ a + y ^ b = z ^ c) (cop : x.Coprime y) :
+  z ^ c < 2 ^ 29221 ∧ (1 < x → a < 145) ∧ (1 < y → b < 145) ∧ (1 < z → c < 145)
+'Campana.fermat_catalan_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+FermatCatalanConjecture.inside {t : ℕ × ℕ × ℕ} (h : t ∈ FermatCatalanConjecture.FermatCatalanSet) :
+  t.1 < 2 ^ 29221 ∧ t.2.1 < 2 ^ 29221 ∧ t.2.2 < 2 ^ 29221
+'FermatCatalanConjecture.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+FermatCatalanConjecture.fermat_catalan : FermatCatalanConjecture.fermatCatalanConjecture
+'FermatCatalanConjecture.fermat_catalan' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OrderBound.signed {A B C : ℤ} {j : ℕ} (hj : 145 ≤ j) (sum : A = B + C) (big : 1 < A.natAbs) (hb : B ≠ 0) (hc : C ≠ 0)
+  (hp : B.natAbs.Coprime C.natAbs) (fb : IsKFull 3 B.natAbs) (fc : IsKFull 3 C.natAbs) (fa : IsKFull j A.natAbs) : False
+OrderBound.witness {A B C : ℤ} (sum : A = B + C) (big : 1 < A.natAbs) (hb : B ≠ 0) (hc : C ≠ 0)
+  (hp : B.natAbs.Coprime C.natAbs) (fb : IsKFull 3 B.natAbs) (fc : IsKFull 3 C.natAbs) :
+  ∃ p, Nat.Prime p ∧ p ∣ A.natAbs ∧ ¬p ^ 145 ∣ A.natAbs
+'OrderBound.Ratio.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.split_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.good.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderBound.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

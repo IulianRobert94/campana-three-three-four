@@ -1,0 +1,17 @@
+Lean verification on 28 December 2026
+Lean 4.34.1 on Darwin arm64
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+Compiled 127 local Lean source modules in an isolated output directory
+using lean -DautoImplicit=false and the pinned dependency objects.
+All source digests match the checked inputs.
+Compared 73 axiom reports with the recorded results.
+Only propext, Classical.choice and Quot.sound occur.
+
+
+Kernel replay of the named targets
+leanchecker --fresh -v Campana    exit 0
+leanchecker --fresh -v OrderBound    exit 0
+
+Scope
+The explicit box, the powered-triple finiteness statement and the OrderBound component.
